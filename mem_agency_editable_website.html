@@ -1,0 +1,282 @@
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', sans-serif; background: #0a0a0a; color: #f0f0f0; }
+
+  .editor-bar { background: #1a1a2e; border-bottom: 2px solid #7c3aed; padding: 10px 20px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .editor-bar-label { font-size: 11px; font-weight: 700; color: #a78bfa; letter-spacing: 1px; text-transform: uppercase; }
+  .editor-hint { font-size: 12px; color: rgba(255,255,255,0.4); margin-left: auto; }
+  .edit-badge { background: #7c3aed; color: #fff; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 4px; letter-spacing: 0.5px; }
+
+  [contenteditable="true"] { outline: none; cursor: text; border-radius: 4px; transition: background 0.15s; }
+  [contenteditable="true"]:hover { background: rgba(124,58,237,0.15); }
+  [contenteditable="true"]:focus { background: rgba(124,58,237,0.2); box-shadow: 0 0 0 2px rgba(124,58,237,0.5); }
+
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 48px; background: rgba(10,10,10,0.95); border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .nav-logo { font-size: 18px; font-weight: 700; letter-spacing: -0.5px; color: #fff; }
+  .nav-logo span { color: #a78bfa; }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 14px; }
+  .nav-cta { background: #7c3aed; color: #fff; padding: 10px 20px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; }
+
+  .hero { padding: 100px 48px 80px; max-width: 1200px; margin: 0 auto; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(124,58,237,0.12); border: 1px solid rgba(124,58,237,0.35); color: #a78bfa; font-size: 12px; font-weight: 500; padding: 6px 14px; border-radius: 100px; margin-bottom: 28px; }
+  .hero-badge::before { content: ''; width: 6px; height: 6px; background: #a78bfa; border-radius: 50%; flex-shrink: 0; }
+  .hero h1 { font-size: clamp(38px, 5.5vw, 68px); font-weight: 800; line-height: 1.08; letter-spacing: -2px; color: #fff; margin-bottom: 24px; max-width: 760px; }
+  .hero h1 em { font-style: normal; color: #a78bfa; }
+  .hero p { font-size: 18px; color: rgba(255,255,255,0.5); line-height: 1.7; max-width: 520px; margin-bottom: 40px; font-weight: 300; }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary { background: #7c3aed; color: #fff; padding: 14px 28px; border-radius: 10px; font-size: 15px; font-weight: 600; text-decoration: none; border: none; cursor: pointer; }
+  .btn-secondary { background: transparent; color: #fff; padding: 14px 28px; border-radius: 10px; font-size: 15px; font-weight: 500; text-decoration: none; border: 1px solid rgba(255,255,255,0.15); }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; margin: 0 48px; max-width: 1200px; margin-left: auto; margin-right: auto; overflow: hidden; }
+  .stat { background: #0a0a0a; padding: 36px 40px; }
+  .stat-num { font-size: 42px; font-weight: 800; color: #fff; letter-spacing: -1.5px; margin-bottom: 6px; }
+  .stat-num span { color: #a78bfa; }
+  .stat-label { font-size: 14px; color: rgba(255,255,255,0.4); }
+
+  .section { padding: 100px 48px; max-width: 1200px; margin: 0 auto; }
+  .section-tag { font-size: 12px; font-weight: 600; color: #a78bfa; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 14px; }
+  .section-title { font-size: clamp(28px, 3.5vw, 44px); font-weight: 700; color: #fff; letter-spacing: -1px; line-height: 1.15; margin-bottom: 16px; }
+  .section-sub { font-size: 16px; color: rgba(255,255,255,0.4); max-width: 480px; line-height: 1.7; font-weight: 300; }
+
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 56px; }
+  .service-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 16px; padding: 32px; transition: border-color 0.25s; }
+  .service-card:hover { border-color: rgba(124,58,237,0.35); }
+  .service-icon { width: 44px; height: 44px; border-radius: 12px; background: rgba(124,58,237,0.12); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
+  .service-icon svg { width: 22px; height: 22px; stroke: #a78bfa; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .service-card h3 { font-size: 17px; font-weight: 600; color: #fff; margin-bottom: 10px; }
+  .service-card p { font-size: 14px; color: rgba(255,255,255,0.4); line-height: 1.65; font-weight: 300; }
+
+  .process { background: rgba(255,255,255,0.02); border-top: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .process-inner { padding: 100px 48px; max-width: 1200px; margin: 0 auto; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 56px; }
+  .step { text-align: center; padding: 0 20px; }
+  .step-num { width: 52px; height: 52px; border-radius: 50%; background: #0a0a0a; border: 1px solid rgba(124,58,237,0.5); color: #a78bfa; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; }
+  .step h4 { font-size: 15px; font-weight: 600; color: #fff; margin-bottom: 8px; }
+  .step p { font-size: 13px; color: rgba(255,255,255,0.35); line-height: 1.6; }
+
+  .testimonials-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 56px; }
+  .testimonial { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 16px; padding: 32px; }
+  .stars { display: flex; gap: 3px; margin-bottom: 16px; }
+  .star { width: 14px; height: 14px; background: #f59e0b; clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); flex-shrink: 0; }
+  .testimonial blockquote { font-size: 15px; color: rgba(255,255,255,0.65); line-height: 1.7; margin-bottom: 24px; font-weight: 300; font-style: italic; }
+  .testimonial-author { display: flex; align-items: center; gap: 12px; }
+  .author-avatar { width: 38px; height: 38px; border-radius: 50%; background: rgba(124,58,237,0.18); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #a78bfa; flex-shrink: 0; }
+  .author-name { font-size: 14px; font-weight: 600; color: #fff; }
+  .author-role { font-size: 12px; color: rgba(255,255,255,0.35); }
+
+  .cta-section { padding: 80px 48px 100px; max-width: 1200px; margin: 0 auto; text-align: center; }
+  .cta-box { background: rgba(124,58,237,0.07); border: 1px solid rgba(124,58,237,0.25); border-radius: 24px; padding: 72px 48px; }
+  .cta-box h2 { font-size: clamp(28px, 3.5vw, 48px); font-weight: 800; color: #fff; letter-spacing: -1.5px; margin-bottom: 16px; }
+  .cta-box p { font-size: 16px; color: rgba(255,255,255,0.4); margin-bottom: 36px; }
+  .cta-form { display: flex; gap: 12px; max-width: 420px; margin: 0 auto; }
+  .cta-form input { flex: 1; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 14px 18px; color: #fff; font-size: 14px; font-family: inherit; outline: none; }
+
+  footer { border-top: 1px solid rgba(255,255,255,0.06); padding: 40px 48px; display: flex; justify-content: space-between; align-items: center; }
+  footer p { font-size: 13px; color: rgba(255,255,255,0.25); }
+  .footer-logo { font-size: 16px; font-weight: 700; color: rgba(255,255,255,0.5); }
+  .footer-logo span { color: #a78bfa; }
+
+  .export-bar { background: #1a1a2e; border-top: 2px solid #7c3aed; padding: 16px 24px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .export-btn { background: #7c3aed; color: #fff; border: none; padding: 10px 20px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; transition: opacity 0.2s; }
+  .export-btn:hover { opacity: 0.85; }
+  .export-note { font-size: 12px; color: rgba(255,255,255,0.35); }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 56px 20px 40px; }
+    .stats { margin: 0 20px; grid-template-columns: 1fr; }
+    .section { padding: 60px 20px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: repeat(2, 1fr); }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .cta-section { padding: 48px 20px 72px; }
+    .cta-form { flex-direction: column; }
+    footer { flex-direction: column; gap: 12px; text-align: center; padding: 28px 20px; }
+    .process-inner { padding: 60px 20px; }
+  }
+</style>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<div class="editor-bar">
+  <span class="edit-badge">EDIT MODE ON</span>
+  <span class="editor-bar-label">MEM Agency Website</span>
+  <span class="editor-hint">Click any text to edit it directly</span>
+</div>
+
+<nav>
+  <div class="nav-logo">MEM<span>Agency</span></div>
+  <div class="nav-links">
+    <a href="#">Services</a>
+    <a href="#">Results</a>
+    <a href="#">Process</a>
+    <a href="#">Case Studies</a>
+  </div>
+  <a class="nav-cta" contenteditable="true">Book a Call</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-badge" contenteditable="true">Specialist Email Agency for Supplement Brands</div>
+  <h1>Email that turns <em contenteditable="true">subscribers</em><br><span contenteditable="true">into loyal customers</span></h1>
+  <p contenteditable="true">We build high-converting email systems for supplement brands — from welcome flows to retention campaigns that actually move the needle.</p>
+  <div class="hero-btns">
+    <a class="btn-primary" contenteditable="true">Get a Free Audit</a>
+    <a class="btn-secondary" contenteditable="true">See Our Results →</a>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat">
+    <div class="stat-num" contenteditable="true">3<span>x</span></div>
+    <div class="stat-label" contenteditable="true">Average revenue lift in 90 days</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num" contenteditable="true">47<span>%</span></div>
+    <div class="stat-label" contenteditable="true">Average open rate across client campaigns</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num" contenteditable="true">£85k<span>+</span></div>
+    <div class="stat-label" contenteditable="true">Generated for clients in the last 12 months</div>
+  </div>
+</div>
+
+<section class="section">
+  <div class="section-tag" contenteditable="true">What we do</div>
+  <div class="section-title" contenteditable="true">Every email service your brand needs</div>
+  <div class="section-sub" contenteditable="true">From day-one automations to weekly campaigns — we handle everything so you can focus on your product.</div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></div>
+      <h3 contenteditable="true">Email Flows & Automations</h3>
+      <p contenteditable="true">Welcome sequences, post-purchase, win-back, and replenishment flows built to run 24/7 and compound revenue over time.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+      <h3 contenteditable="true">Campaign Copywriting</h3>
+      <p contenteditable="true">High-converting copy written specifically for supplement audiences — educational, benefit-led, and compliant.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></div>
+      <h3 contenteditable="true">List Growth & Segmentation</h3>
+      <p contenteditable="true">Pop-ups, lead magnets, and smart list segmentation that puts the right message in front of the right customer.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg></div>
+      <h3 contenteditable="true">A/B Testing & Optimisation</h3>
+      <p contenteditable="true">Continuous testing of subject lines, send times, and content so your results keep improving month after month.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg></div>
+      <h3 contenteditable="true">Klaviyo Setup & Migration</h3>
+      <p contenteditable="true">Full account setup, template design, and migration from any platform — done properly from the start.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+      <h3 contenteditable="true">Monthly Reporting</h3>
+      <p contenteditable="true">Clear, plain-English reports every month showing exactly what we sent, what it earned, and what we're doing next.</p>
+    </div>
+  </div>
+</section>
+
+<div class="process">
+  <div class="process-inner">
+    <div class="section-tag" contenteditable="true">How it works</div>
+    <div class="section-title" contenteditable="true">From audit to revenue in four steps</div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><h4 contenteditable="true">Free audit</h4><p contenteditable="true">We review your current setup and find the biggest revenue gaps in your email channel.</p></div>
+      <div class="step"><div class="step-num">2</div><h4 contenteditable="true">Strategy call</h4><p contenteditable="true">We walk you through a custom roadmap tailored to your brand, products, and goals.</p></div>
+      <div class="step"><div class="step-num">3</div><h4 contenteditable="true">We build</h4><p contenteditable="true">Our team sets up your flows, writes your campaigns, and launches within 14 days.</p></div>
+      <div class="step"><div class="step-num">4</div><h4 contenteditable="true">We grow</h4><p contenteditable="true">Ongoing management, testing, and optimisation every month. You focus on the product.</p></div>
+    </div>
+  </div>
+</div>
+
+<section class="section">
+  <div class="section-tag" contenteditable="true">Results</div>
+  <div class="section-title" contenteditable="true">Brands that trust us</div>
+  <div class="section-sub" contenteditable="true">Real results from real supplement brands — from startups to established names.</div>
+  <div class="testimonials-grid">
+    <div class="testimonial">
+      <div class="stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
+      <blockquote contenteditable="true">"Within 60 days of working with MEM Agency, our email channel went from 8% of revenue to 31%. The welcome flow alone paid for 6 months of fees."</blockquote>
+      <div class="testimonial-author"><div class="author-avatar">JR</div><div><div class="author-name" contenteditable="true">James R.</div><div class="author-role" contenteditable="true">Founder, Apex Nutrition</div></div></div>
+    </div>
+    <div class="testimonial">
+      <div class="stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
+      <blockquote contenteditable="true">"We were barely sending one newsletter a month before. Now we have 12 automations running and our repeat purchase rate is up 44%."</blockquote>
+      <div class="testimonial-author"><div class="author-avatar">SK</div><div><div class="author-name" contenteditable="true">Sarah K.</div><div class="author-role" contenteditable="true">CMO, Form Supplements</div></div></div>
+    </div>
+    <div class="testimonial">
+      <div class="stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
+      <blockquote contenteditable="true">"I was skeptical at first — I'd worked with agencies before that over-promised. MEM delivered in week one. Highly recommend."</blockquote>
+      <div class="testimonial-author"><div class="author-avatar">MT</div><div><div class="author-name" contenteditable="true">Mike T.</div><div class="author-role" contenteditable="true">Owner, Grounded Health</div></div></div>
+    </div>
+    <div class="testimonial">
+      <div class="stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
+      <blockquote contenteditable="true">"Professional, fast, and they actually understand the supplement space. Our unsubscribe rate dropped massively because the emails finally felt relevant."</blockquote>
+      <div class="testimonial-author"><div class="author-avatar">LP</div><div><div class="author-name" contenteditable="true">Laura P.</div><div class="author-role" contenteditable="true">Ecom Director, Vitality Labs</div></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-section">
+  <div class="cta-box">
+    <h2 contenteditable="true">Ready to unlock your email revenue?</h2>
+    <p contenteditable="true">Book a free 20-minute audit — no pitch, just honest insight into what your emails are leaving on the table.</p>
+    <div class="cta-form">
+      <input type="email" placeholder="your@email.com">
+      <a class="btn-primary" contenteditable="true">Book Free Audit</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">MEM<span>Agency</span></div>
+  <p contenteditable="true">© 2026 MEM Agency. Email marketing for supplement brands.</p>
+</footer>
+
+<div class="export-bar">
+  <button class="export-btn" onclick="exportSite()">Download HTML file</button>
+  <span class="export-note">Edit any text above, then download your site as a single HTML file ready to host</span>
+</div>
+
+<script>
+function exportSite() {
+  const editorBar = document.querySelector('.editor-bar');
+  const exportBar = document.querySelector('.export-bar');
+  const allEditable = document.querySelectorAll('[contenteditable]');
+
+  editorBar.style.display = 'none';
+  exportBar.style.display = 'none';
+  allEditable.forEach(el => el.removeAttribute('contenteditable'));
+
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEM Agency</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+${document.querySelector('style').textContent}
+</style>
+</head>
+<body>
+${document.body.innerHTML}
+</body>
+</html>`;
+
+  editorBar.style.display = '';
+  exportBar.style.display = '';
+  allEditable.forEach(el => el.setAttribute('contenteditable', 'true'));
+
+  const blob = new Blob([html], { type: 'text/html' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'mem-agency.html';
+  a.click();
+}
+</script>
